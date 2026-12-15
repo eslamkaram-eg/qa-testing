@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software QA and testing — Islam Karam</title>
+<meta name="description" content="I test a build the way a careful reader would, then write down exactly what happened: every case with an actual result, every defect reproduced twice before it is filed, and a summary that ends in a verdict instead of a list.">
+<link rel="canonical" href="https://eslamkaram-eg.github.io/qa-testing/">
+<meta property="og:title" content="Software QA and testing — Islam Karam">
+<meta property="og:description" content="I test a build the way a careful reader would, then write down exactly what happened: every case with an actual result, every defect reproduced twice before it is filed, and a summary that ends in a verdict instead of a list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eslamkaram-eg.github.io/qa-testing/">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --bg:#0a0f16; --panel:#111823; --panel2:#0d141d; --line:#22303f;
+  --ink:#e8eef6; --muted:#9fb0c2; --dim:#7b8da0;
+  --accent:#fbbf24; --accent-soft:rgba(251,191,36,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line);background:
+  radial-gradient(900px 340px at 12% -40%, var(--accent-soft), transparent 70%), var(--panel2)}
+.top .wrap{padding-top:30px;padding-bottom:28px}
+.brandline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.name{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav.pf{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+nav.pf a{color:var(--dim);text-decoration:none;padding:5px 9px;border:1px solid var(--line);border-radius:999px}
+nav.pf a:hover{color:var(--ink);border-color:var(--accent)}
+nav.pf a[aria-current]{color:var(--bg);background:var(--accent);border-color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:26px 0 12px;letter-spacing:-.02em;max-width:20ch}
+.role{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.lede{font-size:18px;color:var(--muted);max-width:64ch;margin:0}
+.contact{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a:hover{border-color:var(--accent)}
+.banner{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;padding:12px 16px;margin:24px 0 0;font-size:14px;color:var(--ink)}
+.banner strong{color:var(--accent)}
+main{padding:34px 0 10px}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:44px 0 16px}
+h2:first-child{margin-top:0}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px}
+.kicker{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card p strong{color:var(--ink);font-weight:600}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;overflow-x:auto;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);margin:0 0 12px}
+pre .k{color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin:0}
+.links a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:var(--ink)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;position:relative;padding-left:44px;color:var(--muted)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+ol.steps li strong{color:var(--ink);display:block;margin-bottom:2px}
+ul.plain{margin:0;padding-left:20px;color:var(--muted)}
+ul.plain li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--muted)}
+.ar{direction:rtl;text-align:right;font-size:15px;color:var(--muted);background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.ar strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;color:var(--dim);font-size:13px}
+footer a{color:var(--muted)}
+.vid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.vid a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;
+  text-decoration:none;color:var(--ink)}
+.vid a:hover{border-color:var(--accent)}
+.vid .ch{display:block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px}
+.vid .t{font-size:15px;line-height:1.45}
+.vid .d{display:block;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+@media(max-width:560px){pre{font-size:11.5px}.card{padding:17px 16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="name">Islam Karam</span>
+      <nav class="pf" aria-label="Portfolios"><a href="https://eslamkaram-eg.github.io/n8n-automation/">Automation</a><a href="https://eslamkaram-eg.github.io/qa-testing/" aria-current="page">QA & testing</a><a href="https://eslamkaram-eg.github.io/web-design/">Web design</a><a href="https://eslamkaram-eg.github.io/video-editing/">Video editing</a></nav>
+    </div>
+    <h1>I test the build and write down what I actually saw.</h1>
+    <p class="role">Software QA &middot; manual testing, API testing, documented evidence</p>
+    <p class="lede">I test a build the way a careful reader would, then write down exactly what happened: every case with an actual result, every defect reproduced twice before it is filed, and a summary that ends in a verdict instead of a list.</p>
+    <div class="contact">
+      <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a>
+      <a href="tel:+201020124711">+20 102 012 4711</a>
+      <a href="https://github.com/eslamkaram-eg">github.com/eslamkaram-eg</a>
+      <span>Egypt &middot; remote worldwide</span>
+    </div>
+    <div class="banner"><strong>Internal demo work &mdash; not client work.</strong> Everything on this page was built and tested by me in my own time, on my own accounts, with sample or synthetic data. No client work is claimed, nobody paid for any of it, and no result here is a promise of what a different project will do.</div>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+<h2>Selected work</h2>
+<article class="card">
+<p class="kicker">Manual QA &middot; test plan</p>
+<h3>Test plan for a live Arabic news portal (QA-TP-ALK-001)</h3>
+<p>A static news site in Arabic, tested as a live build. 38 cases across nine areas: routing, links and 404s, downloads, right-to-left presentation, accessibility, search-engine metadata, performance, HTTP security headers, markup quality and content integrity. <strong>The plan states what is out of scope as clearly as what is in it.</strong></p>
+<pre>document   QA-TP-ALK-001 · v1.0 · 8 Dec 2026
+scope      10 published URLs + 5 APK downloads
+cases      38 planned · 9 areas
+status     executed: 20 pass · 18 fail</pre>
+<p class="links"><a href="QA-TP-ALK-001-test-plan.pdf">Test plan (PDF)</a></p>
+</article>
+<article class="card">
+<p class="kicker">Manual QA &middot; execution</p>
+<h3>Test summary with a verdict, not a vibe (QA-TSR-ALK-001)</h3>
+<p>The run report: 38 executed cases, every case with a recorded actual result, every failure reproduced twice before it was filed. The verdict says the build is fit for reading but not fit for a wide release, and names the three medium findings that block it.</p>
+<pre>routing, links, 404   4 cases · 2 pass · 2 fail
+downloads             2 · 1 · 1
+RTL / UI              4 · 3 · 1
+accessibility         6 · 2 · 4   (contrast 1.94:1 and 3.72:1)
+SEO and sharing       6 · 2 · 4
+total                38 · 20 · 18</pre>
+<p class="links"><a href="QA-TSR-ALK-001-test-summary.pdf">Test summary (PDF)</a></p>
+</article>
+<article class="card">
+<p class="kicker">Manual QA &middot; defect report</p>
+<h3>12 findings, each with steps and evidence (QA-BR-ALK-001)</h3>
+<p>0 critical, 0 high, 3 medium, 7 low, 2 informational. Each finding carries severity, area, the page it happens on, steps to reproduce, expected against actual, and what a fix would touch. <strong>Two of the medium findings are accessibility defects a reader would feel but not report: no visible keyboard focus, and contrast that fails WCAG AA.</strong></p>
+<pre>BUG-01 medium  contrast fails WCAG 2.1 AA (1.94:1)
+BUG-02 medium  no visible keyboard focus indicator
+BUG-03 medium  five sub-pages have no navigation
+BUG-04 low     favicon.ico returns 404
+BUG-05 low     no responsive breakpoints
+... 7 more, all reproduced twice</pre>
+<p class="links"><a href="QA-BR-ALK-001-bug-report.pdf">Defect report (PDF)</a></p>
+</article>
+<article class="card">
+<p class="kicker">API testing &middot; curl</p>
+<h3>A booking API, tested by hand: 8 checks, 2 real defects</h3>
+<p>A public demo booking API, tested over HTTPS with curl and JSON payloads: create, read, update and delete paths, token auth, input validation, error handling. Six checks passed. <strong>The two failures are the kind that reach production: a missing required field returns 500 instead of a 400 with a validation message, and an invalid date is accepted and a record is created.</strong></p>
+<pre>1 GET  /booking/272            expect 200 + JSON      pass
+2 PUT  /booking/272  no token   expect 403             pass
+3 PUT  /booking/272  bad token  expect 403             pass
+4 POST /booking  no firstname   expect 400             FAIL -&gt; 500
+5 POST /booking  bad checkin    expect 400             FAIL -&gt; 200, record created
+6 GET  /booking/999999          expect 404             pass</pre>
+<p class="links"><a href="QA-API-sample-report.pdf">API test report (PDF)</a></p>
+</article>
+<article class="card">
+<p class="kicker">Automated checks &middot; Python</p>
+<h3>A subtitle tool with 20 tests that run before every hand-off</h3>
+<p>A command-line and browser tool that shifts timings, splits long cues, merges close ones, marks Arabic lines for right-to-left, converts SRT to VTT and reports reading speed. <strong>20 tests, 0 failures, including a round trip that returns every timestamp and every character unchanged.</strong></p>
+<pre>ok  test_roundtrip_times
+ok  test_rtl_marks_arabic_only
+ok  test_shift_negative_and_clamp
+ok  test_split_keeps_duration
+20 tests · failures: 0</pre>
+<p class="links"><a href="https://eslamkaram-eg.github.io/subtitle-toolkit/">Live tool</a><a href="https://github.com/eslamkaram-eg/subtitle-toolkit">Code</a><a href="https://dev.to/eslamkaram/a-subtitle-toolkit-for-fixing-srt-timing-and-arabic-punctuation-3agn">Write-up</a></p>
+</article>
+<article class="card">
+<p class="kicker">Reliability testing &middot; harness</p>
+<h3>Testing a pipeline instead of trusting it</h3>
+<p>1,100 deliveries with 100 duplicates into a service that fails 5% of the time. I wrote the harness, ran the naive version, then the hardened one, and reported the difference: coverage went from 94.9% to 100%, duplicates from 89 to 0, and 45 of 47 retries recovered with nothing lost.</p>
+<pre>naive     : rows 1038 · duplicates 89 · coverage 94.9%
+hardened  : rows 1000 · duplicates 0  · coverage 100%
+retried 47 · recovered 45 · lost 0</pre>
+<p class="links"><a href="https://eslamkaram-eg.github.io/web-portfolio/automation/">Sample</a></p>
+</article>
+<article class="card">
+<p class="kicker">Data validation &middot; Python</p>
+<h3>A script that rejects bad rows instead of guessing them</h3>
+<p>465 rows of deliberately messy data: duplicates, three date formats, extra spaces, swapped columns, emails written with "at". The script fixes each defect type separately and rejects a row whose phone or date cannot be validated. <strong>Both files are public, so the before and the after can be compared.</strong></p>
+<pre>rows_in 465 · rows_out 420 · duplicates_removed 45
+swapped 27 · phones 346 · emails 46 · dates 310 · cities 98
+phone_bad 0 · date_bad 0</pre>
+<p class="links"><a href="https://eslamkaram-eg.github.io/web-portfolio/data-cleaning/">Sample with before/after files</a></p>
+</article>
+<h2>How I work</h2>
+<ol class="steps">
+<li><strong>Read the build before testing it.</strong> List what can break: routing, data entry, language and direction, keyboard use, small screens, the headers the browser does not show.</li>
+<li><strong>Write the cases with expected results first.</strong> A case written after the fact describes what happened, not what should have happened.</li>
+<li><strong>Record the actual result every time, and reproduce every failure twice.</strong> A defect I cannot repeat is a note, not a finding.</li>
+<li><strong>Close with a verdict.</strong> What works, what blocks release, and what I could not test and why.</li>
+</ol>
+<h2>Tools and coverage</h2>
+<ul class="tags">
+<li>Manual functional and UI testing</li>
+<li>RTL and Arabic rendering checks</li>
+<li>Accessibility basics: contrast, keyboard focus, landmarks</li>
+<li>SEO and HTTP header checks</li>
+<li>curl for API testing</li>
+<li>Python test suites</li>
+<li>CSV and data validation</li>
+<li>Chrome DevTools</li>
+</ul>
+<p class="note">Training: Test IO Exploratory Testing Academy, coursework in progress (9 of 14 modules; the recorded exploratory session passed review). No certification is claimed.</p>
+<div class="ar"><strong>بالعربي:</strong> بختبر تطبيق ويب أو API وأكتب بالظبط اللي شفته: كل حالة معاها النتيجة الفعلية، وكل عيب متكرر مرتين قبل ما يتسجل، وتقرير في آخره حكم واضح.</div></div></main>
+<footer><div class="wrap">
+  <p>Islam Karam &middot; <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a> &middot; <a href="tel:+201020124711">+20 102 012 4711</a> &middot; <a href="https://github.com/eslamkaram-eg">GitHub</a> &middot; <a href="https://dev.to/eslamkaram">dev.to</a></p>
+  <p>Internal demo work &mdash; not client work. Built by hand, hosted free on GitHub Pages.</p>
+</div></footer>
+</body>
+</html>
